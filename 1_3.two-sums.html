@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <h1> Leetcode 1</h1>
+
+  <script>
+    var twoSum = function (nums, target) {
+      const map = new Map();
+
+      for (let i = 0; i < nums.length; i++) {
+        const diff = target - nums[i];
+
+        if (diff in map) {
+          return [map[diff], i];
+        }
+
+        map[nums[i]] = i;
+      }
+    };
+
+    const nums = [2, 7, 11, 15];
+    const target = 9;
+
+    const result = twoSum(nums, target);
+    console.log(result);
+  </script>
+</body>
+
+</html>
